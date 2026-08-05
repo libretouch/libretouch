@@ -1,0 +1,79 @@
+# Build and publish https://libretouch.net.
+#
+# The site is the hand-written landing page in web/ at the root, plus docs/
+# rendered by MkDocs under /docs/.
+#
+# This deliberately does not use GitHub's built-in Jekyll build: that one
+# initialises submodules, and this repository has twelve of them holding some
+# 550 MB of Yocto layers that the site does not need.  actions/checkout leaves
+# submodules alone unless asked, so the checkout stays small.
+
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "web/**"
+      - ".github/workflows/pages.yml"
+  # Lets a broken deploy be re-run, or the site be rebuilt after a settings
+  # change, without an empty commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race; queue instead, and keep the one in flight.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        # No submodules: nothing under sources/ contributes to the site.
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Pinned on purpose.  The Material maintainers have announced that
+      # MkDocs 2.0 drops the plugin and theming systems with no migration
+      # path, so an unpinned build would break without warning.
+      - name: Install MkDocs
+        run: pip install "mkdocs==1.6.1" "mkdocs-material==9.6.21"
+
+      - name: Render the documentation
+        # mkdocs.yml sets strict mode, so a broken cross-reference between
+        # doc pages fails the build instead of shipping a 404.
+        run: mkdocs build -f web/mkdocs.yml -d "$GITHUB_WORKSPACE/_site/docs"
+
+      - name: Add the landing page
+        run: |
+          install -m 0644 web/index.html web/style.css web/logo.js _site/
+          install -m 0644 web/CNAME _site/CNAME
+
+      - name: Check that every internal link resolves
+        run: python3 web/checklinks.py _site
+
+      # v4 stopped including dotfiles in the artifact.  Nothing in the built
+      # site is hidden -- no .nojekyll is needed, since an Actions deploy does
+      # not run Jekyll -- so the default is right here.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

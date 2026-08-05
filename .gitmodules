@@ -1,0 +1,37 @@
+[submodule "sources/bitbake"]
+	path = sources/bitbake
+	url = https://git.openembedded.org/bitbake
+[submodule "sources/meta-arago"]
+	path = sources/meta-arago
+	url = https://git.yoctoproject.org/meta-arago
+[submodule "sources/meta-arm"]
+	path = sources/meta-arm
+	url = https://git.yoctoproject.org/meta-arm
+[submodule "sources/meta-clang"]
+	path = sources/meta-clang
+	url = https://github.com/kraj/meta-clang
+[submodule "sources/meta-libretouch"]
+	path = sources/meta-libretouch
+	url = ../meta-libretouch.git
+	branch = main
+[submodule "sources/meta-lts-mixins"]
+	path = sources/meta-lts-mixins
+	url = https://git.yoctoproject.org/meta-lts-mixins
+[submodule "sources/meta-openembedded"]
+	path = sources/meta-openembedded
+	url = https://git.openembedded.org/meta-openembedded
+[submodule "sources/meta-qt6"]
+	path = sources/meta-qt6
+	url = https://code.qt.io/yocto/meta-qt6.git
+[submodule "sources/meta-ti"]
+	path = sources/meta-ti
+	url = https://git.yoctoproject.org/meta-ti
+[submodule "sources/meta-tisdk"]
+	path = sources/meta-tisdk
+	url = https://git.ti.com/git/ti-sdk-linux/meta-tisdk.git
+[submodule "sources/meta-virtualization"]
+	path = sources/meta-virtualization
+	url = https://git.yoctoproject.org/meta-virtualization
+[submodule "sources/oe-core"]
+	path = sources/oe-core
+	url = https://git.openembedded.org/openembedded-core

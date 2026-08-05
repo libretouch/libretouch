@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="libretouch — an open Linux platform for Bose SoundTouch hardware.">
+  <title>libretouch</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="logo.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <pre class="logo" aria-label="libretouch ASCII logo">    ___ __              __                   __  
+   / (_) /_  ________  / /_____  __  _______/ /_ 
+  / / / __ \/ ___/ _ \/ __/ __ \/ / / / ___/ __ \
+ / / / /_/ / /  /  __/ /_/ /_/ / /_/ / /__/ / / /
+/_/_/_.___/_/   \___/\__/\____/\__,_/\___/_/ /_/ 
+                                                   </pre>
+      <p class="eyebrow">open firmware for SoundTouch hardware</p>
+      <p class="lede">A community-built (currently a community of one) Linux platform for exploring, repairing, and extending Bose SoundTouch devices.</p>
+      <p class="links">
+        <a class="repo-link primary" href="docs/">Read the documentation</a>
+        <a class="repo-link" href="https://github.com/libretouch/libretouch/">View the source repository <span aria-hidden="true">↗</span></a>
+      </p>
+    </header>
+
+    <section class="grid" aria-label="Project overview">
+      <article>
+        <p class="label">01</p>
+        <h2>What it is</h2>
+        <p>libretouch is an OpenEmbedded/Yocto distribution built on top of the TI SDK for AM335x. The current focus is the SoundTouch 20 Series III, known as <code>spotty_sm2</code>.</p>
+      </article>
+      <article>
+        <p class="label">02</p>
+        <h2>What works</h2>
+        <p>Audio, Wi-Fi, Bluetooth, Ethernet, USB, serial, buttons, the OLED display, and the IR remote all work on <code>spotty_sm2</code>, as do USB boot, installation to internal flash, and recovery of a device that no longer boots. What is missing is an application on top: nothing yet reacts to a keypress or plays music by itself.</p>
+      </article>
+      <article>
+        <p class="label">03</p>
+        <h2>How it is built</h2>
+        <p>The recommended build uses TI’s Ubuntu 22.04 container image through Distrobox or Podman. A device can run libretouch from a USB drive, over a USB network link, or installed to its internal flash — the stock bootloader is kept in place either way. See the <a href="docs/build/">build guide</a>.</p>
+      </article>
+    </section>
+
+    <section class="status" id="status">
+      <div>
+        <p class="label">Current focus</p>
+        <h2>SoundTouch 20 Series III</h2>
+      </div>
+      <div class="status-mark" aria-label="in progress">●</div>
+      <p>Bringing a transparent, reproducible Linux system to hardware that was never intended to be open.</p>
+
+      <div>
+        <p class="label">Actual focus</p>
+        <h2>Of the (currently) only developer</h2>
+      </div>
+      <div class="status-mark" aria-label="in progress">✓</div>
+      <p>Having fun with hardware, software and AI-supported engineering.</p>
+    </section>
+
+    <footer>
+      <span>libretouch</span>
+      <span>experimental software · open documentation · reproducible builds · hallucinated claims produced by AI</span>
+    </footer>
+  </main>
+</body>
+</html>

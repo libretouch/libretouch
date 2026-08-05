@@ -1,0 +1,125 @@
+# Configuration for the documentation half of https://libretouch.net.
+#
+# The site has two parts.  The landing page beside this file is hand-written
+# and is copied to the site root verbatim; MkDocs renders docs/ into /docs/.
+# Both are assembled by .github/workflows/pages.yml.
+#
+# Build it the way CI does, from the repository root:
+#     mkdocs build -f web/mkdocs.yml -d ../_site/docs
+#
+# docs_dir points out of this directory on purpose: the documentation belongs
+# next to the thing it documents, and keeping the site machinery in web/ keeps
+# the repository root uncluttered.
+
+site_name: libretouch documentation
+site_description: >-
+  Documentation for libretouch, an alternative firmware for Bose SoundTouch
+  hardware.
+site_url: https://libretouch.net/docs/
+docs_dir: ../docs
+site_dir: ../_site/docs
+
+repo_url: https://github.com/libretouch/libretouch
+repo_name: libretouch/libretouch
+edit_uri: edit/main/docs/
+
+# Fail the build on a bad cross-reference rather than publishing one.  Every
+# page links to its neighbours by relative .md path, which MkDocs rewrites to
+# the built URLs -- a typo would otherwise become a 404 nobody notices.
+strict: true
+validation:
+  links:
+    absolute_links: relative_to_docs
+    unrecognized_links: warn
+
+theme:
+  name: material
+  language: en
+  # Only holds assets/libretouch.css, which MkDocs copies into the site; no
+  # template is overridden, so a theme update cannot break the build.
+  custom_dir: overrides
+  # Self-hosted look: Material otherwise pulls Roboto from Google Fonts on
+  # every page load.  The landing page asks for no webfont at all, and this
+  # keeps the two matched -- and the site free of third-party requests.
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+  # One scheme, no toggle: the landing page is dark only, and /docs/ must not
+  # change appearance when a reader crosses from it.  A single mapping (rather
+  # than a list) also keeps Material's palette JavaScript out of the page, so
+  # nothing is stored in localStorage and no stale preference can override
+  # this.
+  # `custom` for both colours, not a preset name.  A preset would tag the body
+  # with e.g. data-md-color-primary="indigo", and Material's own
+  # [data-md-color-scheme=slate][data-md-color-primary=indigo] rule -- two
+  # attributes, so more specific than anything assets/libretouch.css says --
+  # would keep painting links and the active nav entry blue.  `custom` matches
+  # no built-in rule, leaving the palette entirely to our stylesheet.
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+
+# Remaps Material's colour and font variables to the landing page's palette.
+extra_css:
+  - assets/libretouch.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.details
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/libretouch/libretouch
+      name: libretouch on GitHub
+  generator: false
+
+copyright: >-
+  libretouch is an independent project and is not affiliated with, endorsed by
+  or supported by Bose Corporation.
+
+# Mirrors the ordering of docs/README.md, which is the page a reader lands on.
+nav:
+  - Overview: README.md
+  - Installation and recovery:
+      - Build an image: build.md
+      - Prerequisites: prerequisites.md
+      - Create a USB installation: install-usb.md
+      - Development setups: development-setups.md
+      - USB RNDIS network boot: usb-rndis-boot.md
+      - Hardware overview: hardware.md
+      - Serial console: serial-console.md
+      - Service access on stock firmware: service-access.md
+      - Install to internal flash: install-flash.md
+      - Restore stock firmware: restore-stock-firmware.md
+      - U-Boot update mechanism: uboot-update.md
+      - The libretouch bootloader: bootloader.md
+      - Unbrick a device: unbrick.md
+  - Using the device:
+      - Driver guide: drivers/README.md
+      - Audio: drivers/audio.md
+      - Infrared input and buttons: drivers/infrared.md
+      - OLED display: drivers/oled.md
+      - Wireless networking: drivers/wireless.md
+      - Bluetooth: drivers/bluetooth.md
+      - USB: drivers/usb.md
+      - Flash degradation: flash-degradation.md
+  - Extending libretouch:
+      - Add support for a new device: new-device.md

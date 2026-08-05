@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Source this file from any directory using Bash.
+LIBRETOUCH_TOP=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+export LIBRETOUCH_TOP
+export OEBASE="$LIBRETOUCH_TOP"
+export BUILDDIR="$LIBRETOUCH_TOP/build"
+export BBPATH="$BUILDDIR${BBPATH:+:$BBPATH}"
+
+BITBAKE_DIR="$OEBASE/sources/bitbake"
+export PATH="$BITBAKE_DIR/bin:$OEBASE/sources/oe-core/scripts:$PATH"
+
+mkdir -p "$BUILDDIR/conf"
+
+if [ -z "${MACHINE:-}" ]; then
+    export MACHINE=libretouch-usb
+fi
+
+export BB_ENV_PASSTHROUGH_ADDITIONS="${BB_ENV_PASSTHROUGH_ADDITIONS:-} MACHINE DISTRO"
+export BB_ENV_PASSTHROUGH_ADDITIONS
+
+printf '%s\n' "Build environment: $BUILDDIR"
+printf '%s\n' "Machine: $MACHINE"
+printf '%s\n' "Run: bitbake libretouch-image"

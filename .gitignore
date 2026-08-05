@@ -1,0 +1,22 @@
+# BitBake build output and caches
+/build/*
+!/build/conf/
+!/build/conf/**
+/build/tmp/
+/build/sstate-cache/
+/build/cache/
+/build/downloads/
+/build/deploy/
+/build/ccache/
+/downloads/
+/sstate-cache/
+/bitbake-cookerdaemon.log
+/bitbake.lock
+
+# Rendered website (see web/)
+/_site/
+
+# Local/editor files
+*.swp
+*~
+.vscode/
