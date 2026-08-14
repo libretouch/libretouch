@@ -15,7 +15,8 @@ install -D -m 0644 my-config.cfg /lib/firmware/spotty_sm2_normal.cfg
 ## Playback
 
 Set a low playback volume in `alsamixer` before enabling the amplifier. The
-amplifier standby signal is GPIO 75 and is enabled by driving it high:
+amplifier-enable signal is named `amp_enable` (GPIO 75) and turns the
+amplifier on when driven high:
 
 ```sh
 echo 75 > /sys/class/gpio/export
