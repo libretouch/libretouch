@@ -7,16 +7,10 @@
 [submodule "sources/meta-arm"]
 	path = sources/meta-arm
 	url = https://git.yoctoproject.org/meta-arm
-[submodule "sources/meta-clang"]
-	path = sources/meta-clang
-	url = https://github.com/kraj/meta-clang
 [submodule "sources/meta-libretouch"]
 	path = sources/meta-libretouch
 	url = ../meta-libretouch.git
 	branch = main
-[submodule "sources/meta-lts-mixins"]
-	path = sources/meta-lts-mixins
-	url = https://git.yoctoproject.org/meta-lts-mixins
 [submodule "sources/meta-openembedded"]
 	path = sources/meta-openembedded
 	url = https://git.openembedded.org/meta-openembedded

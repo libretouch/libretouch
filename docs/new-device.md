@@ -223,7 +223,7 @@ sources/meta-libretouch/recipes-kernel/linux/linux-ti-staging/
 ```
 
 and listed in `SRC_URI` in
-`sources/meta-libretouch/recipes-kernel/linux/linux-ti-staging_6.12.bbappend`.
+`sources/meta-libretouch/recipes-kernel/linux/linux-ti-staging_6.18.bbappend`.
 To add a board device tree, put the new `.dts` under
 `arch/arm/boot/dts/ti/omap/` and list its `.dtb` in that directory's `Makefile`
 — both as part of a patch file, added to that directory and to `SRC_URI` in

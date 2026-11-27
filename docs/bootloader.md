@@ -10,7 +10,7 @@ if you want to.
 One U-Boot serves everything: a single target and defconfig
 (`am335x_libretouch_config`) covering both processor modules, every product, and
 both ways of starting a board. It is a ten-patch series on top of
-`u-boot-ti-staging` 2025.01 — seven generic fixes and a TSCADC driver, then the
+`u-boot-ti-staging` 2026.01 — seven generic fixes and a TSCADC driver, then the
 board itself, the USB-RNDIS handoff, and dual-bank NAND boot.
 
 Nothing about the product is a build-time choice. The board is identified at run
@@ -36,7 +36,7 @@ loader. The U-Boot in both is the same build.
 The prompts differ, which is the quickest way to know which bootloader you are
 talking to:
 
-| | Stock U-Boot 2014.07 | libretouch U-Boot 2025.01 |
+| | Stock U-Boot 2014.07 | libretouch U-Boot 2026.01 |
 |---|---|---|
 | Prompt | `U-Boot#` | `=>` |
 | Stops autoboot | only the **`U`** key — `Autoboot in 5 seconds ('U' to stop):` | any key — `Hit any key to stop autoboot:` |
