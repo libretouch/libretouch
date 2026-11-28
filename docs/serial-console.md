@@ -7,7 +7,7 @@ serial adapter.
 
 ## AUX connector pinout
 
-Devices which have an AUX-in port reuse that same connector for serial console.
+Some devices which have an AUX-in port reuse that same connector for serial console.
 The AUX connector uses an unusual 3.5 mm, five-conductor **TRRS** plug. From
 the tip towards the sleeve, its contacts are:
 
@@ -26,9 +26,8 @@ The likely connector is the five-conductor, outer-ring
 Some plugs sold as TRRRS do not have the required outer-ring geometry and do
 not contact this pin. Check the mechanical drawing before buying a plug.
 
-For temporary receive-only access, the outer ring can be contacted with probe
-tweezers. Connect the adapter ground as above and probe the outer ring with the
-adapter RX lead.
+For temporary access, the outer ring can be contacted with probe tweezers. Connect
+the tweezers first, then plug in a normal TRRS plug for the other two pins.
 
 ## Wiring directly to the PCB
 

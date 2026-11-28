@@ -307,10 +307,8 @@ reserved for boot-method differences, as the machine configurations use them.
 | --- | --- |
 | No U-Boot output at all | Serial wiring or adapter; check the [console pinout](serial-console.md) |
 | U-Boot output, but nothing after "Starting kernel" | No device tree reached the kernel, or the console pin mux is wrong for this module type — confirm the `common_${module_type}.dtb` that was loaded matches the `module_type` from step 1 |
-| Kernel boots but reports the wrong memory size | The `memory` node in `libretouch-common.dtsi` is set for 128 MB; a board with a different size needs an override |
 | NAND errors, or `/proc/mtd` sizes that disagree with `printenv` | The partition map in `libretouch-common.dtsi` does not match this board |
 | "Waiting for root device" that never ends | The kernel found no root filesystem. On the RNDIS path, check the host's NFS export and the `nfsroot=` argument; if the message names `/dev/sda2` you are booting the USB-drive command by mistake, which a boot-only tree cannot satisfy |
-| Root filesystem refuses to mount | The stock environment demands ext3 on the second partition; an ext4-featured image is rejected |
 | Kernel panics with no console output | Read `/sys/fs/pstore` after the next boot; the crash log survives a warm reset |
 
 ## Beyond basic support

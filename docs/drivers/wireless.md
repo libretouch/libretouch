@@ -1,11 +1,8 @@
-# Wireless Networking Driver
+# Wireless Networking Driver (SM2)
 
 There is nothing libretouch-specific about using Wi-Fi here: the device runs
 `wpa_supplicant` and `systemd-networkd`, and behaves like any other Linux
 system. Two things are worth knowing before you start.
-
-**The radio is 2.4 GHz only.** The WL1835 is single-band, so 5 GHz networks do
-not appear in a scan at all.
 
 **Set the regulatory domain first.** It controls which channels and transmit
 powers the device may use. Check the current setting, then replace `US` with

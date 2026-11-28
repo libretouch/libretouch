@@ -149,6 +149,8 @@ bind-interfaces
 dhcp-range=192.168.1.101,192.168.1.200,255.255.255.0,12h
 dhcp-option=option:router,192.168.1.100
 dhcp-option=option:dns-server,192.168.1.100
+dhcp-authoritative
+bootp-dynamic
 
 # DHCP option 17: the NFS export path. U-Boot combines this with its DHCP
 # server address, so this must be a path, not "host:path".

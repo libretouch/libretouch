@@ -32,7 +32,7 @@ There are two supported routes:
 If building the image yourself, create it with:
 
 ```sh
-MACHINE=libretouch-nand bitbake libretouch-image-nand
+MACHINE=libretouch-nand bitbake libretouch-image
 ```
 
 The resulting `.stu` is in the build's image deployment directory. A release
@@ -66,7 +66,7 @@ python3 upload_stu.py DEVICE_IP IMAGE.stu
 For example:
 
 ```sh
-python3 upload_stu.py 192.168.1.42 libretouch-image-nand.stu
+python3 upload_stu.py 192.168.1.42 libretouch-image.stu
 ```
 
 Before asking for confirmation, the script:
