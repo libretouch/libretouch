@@ -1,0 +1,77 @@
+#!/bin/bash
+# Install freshly built packages on a running device, without a new image.
+#
+#   DEVICE="ssh root@192.168.1.101" tools/deploy-packages [--dry-run] <package>...
+#
+# Build them first, e.g.
+#   MACHINE=libretouch-net bitbake -c package_write_ipk batahola libretouch-ctrl
+#
+# <package> is a package name or a shell pattern, e.g. 'batahola*'. Only
+# packages the device already has are installed. DEVICE is the command that
+# runs a shell command on the device; a hop is "ssh host ssh root@device".
+#
+# Needs an image with package-management (libretouch-net, libretouch-usb).
+# Changes the device's current root only: the next image deploy replaces it. A
+# change to the image itself, the kernel or its modules still needs an image.
+set -euo pipefail
+
+dry_run=
+if [ "${1:-}" = --dry-run ]; then dry_run=1; shift; fi
+if [ $# -eq 0 ] || [ -z "${DEVICE:-}" ]; then
+    sed -n '2,/^set /{/^set /d;s/^# \{0,1\}//;p}' "$0" >&2
+    exit 2
+fi
+
+ipk=$(dirname "$(readlink -f "$0")")/../build/tmp-default/deploy/ipk
+installed=$($DEVICE opkg list-installed </dev/null | cut -d' ' -f1)
+
+files=()
+for pattern in "$@"; do
+    found=
+    for name in $installed; do
+        # shellcheck disable=SC2053 # a pattern on purpose
+        [[ $name == $pattern ]] || continue
+        # The newest, should an older version still be around.
+        file=$(find "$ipk" -name "${name}_*.ipk" -printf '%T@ %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)
+        [ -n "$file" ] || { echo "$name: no package built" >&2; exit 1; }
+        files+=("$file")
+        found=1
+    done
+    [ -n "$found" ] || { echo "$pattern: not installed on the device" >&2; exit 1; }
+done
+mapfile -t files < <(printf '%s\n' "${files[@]}" | sort -u)
+
+for file in "${files[@]}"; do
+    echo "$(date -r "$file" '+%F %H:%M')  $(basename "$file")"
+done
+[ -z "$dry_run" ] || exit 0
+
+# Kept on the root file system: the devices have little memory for a tmpfs.
+# The commands carry nothing a shell on a hop in between would interpret; what
+# does goes through stdin.
+dir=/var/cache/deploy-packages
+$DEVICE rm -rf $dir </dev/null
+$DEVICE mkdir -p $dir </dev/null
+tar c -P --transform='s,.*/,,' "${files[@]}" | $DEVICE tar x -C $dir
+$DEVICE sh -s <<'EOF'
+set -e
+cd /var/cache/deploy-packages
+packages=$(ls)
+# Offline, the packages' scripts only set the enablement links. Each of them would
+# otherwise reload systemd and restart services, over and over for minutes.
+SYSTEMD_OFFLINE=1 opkg install --force-reinstall ./*.ipk
+cd /
+rm -rf /var/cache/deploy-packages
+systemctl daemon-reload
+case $packages in
+    *libretouch-audio-config*|*libretouch-bluetooth-config*) systemctl restart pipewire wireplumber batahola ;;
+esac
+# Restarting batahola restarts its plugins with it.
+for unit in libretouch-displayd batahola libretouch-ctrl libretouch-http; do
+    case $packages in
+        *"$unit"*) systemctl restart "$unit" ;;
+    esac
+done
+sleep 3
+systemctl --failed --no-legend
+EOF
