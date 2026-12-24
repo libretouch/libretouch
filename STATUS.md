@@ -5,15 +5,13 @@ intentionally separate from the build instructions in [docs/build.md](docs/build
 and the installation, boot and recovery procedures in the
 [user documentation](docs/README.md).
 
-Currently this project only provides the pure board-support layer. That means the
-hardware has working drivers, but there is no application that makes it an actual
-audio player.
+The image is a working audio player on the supported device: Bluetooth, internet
+radio and Aux in play through the speaker processing, and the buttons, the IR
+remote and the display control it. It is still a development image; see the
+[security note](docs/README.md#security-of-the-shipped-images).
 
-Read the feature table below in that light: ✅ means the driver works and the
-hardware can be used from a shell, not that anything uses it on its own. The
-buttons produce input events but nothing acts on them; Wi-Fi and Bluetooth work
-but come up unconfigured; audio plays what you tell it to play and nothing
-else.
+The hardware table below means drivers: ✅ says that the hardware works, not that
+every feature built on it is finished. That is what the feature table is for.
 
 ## Supported devices
 
@@ -40,6 +38,26 @@ devices.
 it is what a device owner needs first, and because product names do not map one
 to one onto boards — `lisa_scm` alone answers to seven of them, depending on
 which host system it is cabled to.
+
+## Feature status: `spotty_sm2`
+
+Playback is the task of [Batahola](https://github.com/libretouch/batahola),
+everything else of
+[libretouch-ctrl](https://github.com/libretouch/libretouch-ctrl).
+
+| Feature | Status |
+| --- | --- |
+| Bluetooth playback, pairing at the device | ✅ |
+| Internet radio | ✅ |
+| Aux in | ✅ Not thoroughly tested |
+| Buttons and IR remote | ✅ |
+| Display: track, volume, pairing codes | ✅ |
+| Standby | ✅ |
+| Browser app and REST API | 🚧 Works, not in the image yet |
+| Presets | 🚧 Selecting works from the buttons; assigning needs the browser app |
+| Wi-Fi setup at the device or in the browser app | 🚧 Not tested with a phone, not in the image yet |
+| MQTT for Home Assistant | ❌ Planned |
+| Firmware updates from the device | ❌ Planned |
 
 ## Hardware / Board Support Status: `spotty_sm2`
 
