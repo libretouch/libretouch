@@ -53,9 +53,10 @@ everything else of
 | Buttons and IR remote | ✅ |
 | Display: track, volume, pairing codes | ✅ |
 | Standby | ✅ |
-| Browser app and REST API | 🚧 Works, not in the image yet |
-| Presets | 🚧 Selecting works from the buttons; assigning needs the browser app |
-| Wi-Fi setup at the device or in the browser app | 🚧 Not tested with a phone, not in the image yet |
+| Browser app and REST API | ✅ |
+| Night mode: dimmed display, lower volume | ✅ |
+| Presets | ✅ Assigned in the browser app |
+| Wi-Fi setup at the device or in the browser app | 🚧 Not tested with a phone |
 | MQTT for Home Assistant | ❌ Planned |
 | Firmware updates from the device | ❌ Planned |
 
