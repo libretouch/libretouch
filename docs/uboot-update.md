@@ -133,6 +133,11 @@ Holding any key also stretches `bootdelay` to 3 seconds. An unrecognised
 combination prints `Unmapped keymask = <mask> for variant <variant>, no action`
 and boots normally.
 
+Both update combinations use `uboot`, so the package on the stick has to contain a
+bootloader. Stock packages do. **A libretouch package does not: install it with
+`sweup` or `sweup preserve` from a serial console, or
+[over the network](install-flash.md#install-over-the-network).**
+
 The exact button combinations are model-specific; see
 [Restore stock firmware](restore-stock-firmware.md) for the documented ones.
 Related environment variables are `bootdelaykey`, `bootdelaykey2`, `bootstopkey`

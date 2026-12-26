@@ -11,6 +11,18 @@ There are two supported routes:
   system or its network. Keep this route available for reinstalling an image
   that does not boot or work as expected.
 
+| | Network | USB |
+|---|---|---|
+| Works from | running stock firmware | anything that has the stock bootloader |
+| Serial console | not needed | **needed** |
+
+> **Do not use the button combinations with a libretouch package.** Holding keys
+> while applying power is only for a complete stock package on the USB stick, as
+> in [Restore stock firmware](restore-stock-firmware.md). The combinations always
+> replace the bootloader too, and a libretouch package contains none. What the
+> stock bootloader does then has not been tested, and a damaged bootloader is the
+> one thing that keeps a device from starting at all.
+
 > **Hardware status:** Network installation has been completed successfully on
 > `spotty_sm2` (SoundTouch 20 Series III). Images can contain other supported
 > board targets, but treat installation on a board not marked as supported in
@@ -102,9 +114,12 @@ The stock bootloader can install the same `.stu` directly from a USB stick. It
 does not start Linux, so this remains available when libretouch fails during
 boot, has broken networking, or otherwise cannot run an updater itself. This
 route requires a [serial console](serial-console.md) to reach the U-Boot
-prompt. Model-specific emergency button combinations are intended for complete
-stock packages and should not be used with a libretouch package, which
-deliberately contains no bootloader images.
+prompt; [the button combinations](#install-to-internal-flash) are no substitute.
+
+Without a serial console, [restore the stock firmware](restore-stock-firmware.md)
+with the buttons and a stock package, and then
+[install over the network](#install-over-the-network) again. This is also the way
+to a newer libretouch.
 
 Prepare the stick before relying on it:
 
@@ -211,7 +226,7 @@ Confirm that the device is still running stock firmware, that its IP address
 has not changed, and that the computer can reach it. The update API is supplied
 by the stock system; it is not expected to answer after libretouch has booted. A
 newer libretouch is therefore installed
-[from USB](#install-or-recover-from-usb).
+[from USB](#install-or-recover-from-usb), or by way of the stock firmware.
 
 ### The device never requests the package
 

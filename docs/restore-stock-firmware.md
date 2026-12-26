@@ -1,5 +1,9 @@
 # Restore Stock Firmware
 
+This needs no serial console, and works from libretouch too, as long as the device
+still has the stock bootloader. It is for stock packages only; see
+[Install to internal flash](install-flash.md) for libretouch.
+
 Restoring stock firmware uses the standard USB downgrade procedure. The steps
 below apply to SoundTouch 20/30 models; follow the linked guide for model
 details and firmware downloads.
