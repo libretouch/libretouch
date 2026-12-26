@@ -48,16 +48,19 @@ everything else of
 | Feature | Status |
 | --- | --- |
 | Bluetooth playback, pairing at the device | ✅ |
-| Internet radio | ✅ |
+| Covers from phones over Bluetooth | ✅ |
+| Bluetooth LE Audio | 🚧 Not tested, needs a USB Bluetooth stick |
+| Internet radio, with what is playing | ✅ |
+| DLNA: music from media servers, and as a renderer | ✅ |
 | Aux in | ✅ Not thoroughly tested |
 | Buttons and IR remote | ✅ |
 | Display: track, volume, pairing codes | ✅ |
 | Standby | ✅ |
 | Browser app and REST API | ✅ |
 | Night mode: dimmed display, lower volume | ✅ |
-| Presets | ✅ Assigned in the browser app |
+| Presets | ✅ Assigned and arranged in the browser app |
 | Wi-Fi setup at the device or in the browser app | 🚧 Not tested with a phone |
-| MQTT for Home Assistant | ❌ Planned |
+| Home Assistant | ✅ [Integration](https://github.com/libretouch/libretouch-homeassistant) |
 | Firmware updates from the device | ❌ Planned |
 
 ## Hardware / Board Support Status: `spotty_sm2`

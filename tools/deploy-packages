@@ -66,6 +66,15 @@ systemctl daemon-reload
 case $packages in
     *libretouch-audio-config*|*libretouch-bluetooth-config*) systemctl restart pipewire wireplumber batahola ;;
 esac
+case $packages in
+    *libretouch-ctrl*|*libretouch-http*|*libretouch-network-config*)
+        # Sets up only the links whose configuration has changed.
+        networkctl reload
+        systemctl restart systemd-resolved ;;
+esac
+case $packages in
+    *libretouch-ctrl*) systemctl start libretouch-hostname.path ;;
+esac
 # Restarting batahola restarts its plugins with it.
 for unit in libretouch-displayd batahola libretouch-ctrl libretouch-http; do
     case $packages in
