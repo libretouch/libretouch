@@ -1,42 +1,26 @@
 # Wireless Networking Driver (SM2)
 
-There is nothing libretouch-specific about using Wi-Fi here: the device runs
-`wpa_supplicant` and `systemd-networkd`, and behaves like any other Linux
-system. Two things are worth knowing before you start.
+Networks are joined at the speaker or in the browser app, as described in
+[Using the speaker](../using.md#wi-fi). This page is about what is underneath:
+`libretouch-wifi.service` runs `wpa_supplicant` for `wlan0`, libretouch-ctrl
+tells it what to join, and `systemd-networkd` gets the address.
 
-**Set the regulatory domain first.** It controls which channels and transmit
-powers the device may use. Check the current setting, then replace `US` with
-the applicable two-letter ISO country code:
+The saved networks are in `/var/lib/libretouch-wifi/`. They do not survive on a
+USB or RNDIS setup when the root filesystem is written anew from an image.
+
+## Country
+
+The country controls which channels and transmit powers the device may use. Set
+it in the browser app. To see what applies:
 
 ```sh
 iw reg get
-iw reg set US
 ```
 
-## Connecting
-
-Find the interface name with `ip link`, then associate:
+## Looking at the connection
 
 ```sh
-wpa_passphrase MYSSID MYPASSPHRASE >> /etc/wpa_supplicant.conf
-wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf
+systemctl status libretouch-wifi
+networkctl status wlan0
+iw dev wlan0 link
 ```
-
-Only the wired interface ships a network configuration, so add one for the
-wireless interface to get an address:
-
-```ini
-# /etc/systemd/network/25-wireless.network
-[Match]
-Name=wlan0
-
-[Network]
-DHCP=yes
-```
-
-```sh
-systemctl restart systemd-networkd
-```
-
-Neither step survives a reboot on a USB or RNDIS setup, where the root
-filesystem is rewritten from the image each time you re-flash it.

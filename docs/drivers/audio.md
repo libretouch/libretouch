@@ -14,6 +14,14 @@ install -D -m 0644 my-config.cfg /lib/firmware/spotty_sm2_normal.cfg
 
 ## Playback
 
+libretouch-ctrl holds the amplifier signal, and PipeWire the sound card. Stop them
+first:
+
+```sh
+systemctl stop libretouch-ctrl batahola wireplumber
+systemctl stop pipewire.socket pipewire-manager.socket pipewire
+```
+
 Set a low playback volume in `alsamixer` before enabling the amplifier. The
 amplifier-enable signal is named `amp_enable` (GPIO 75) and turns the
 amplifier on when driven high:

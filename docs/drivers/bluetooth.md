@@ -3,13 +3,11 @@
 Bluetooth is plain BlueZ, with nothing libretouch-specific about it. The
 controller is the WL1835's, and it does both Classic and Low Energy.
 
-Start the service and enable it for subsequent boots:
+The service runs from the start, and playing from a phone needs no commands: see
+[Using the speaker](../using.md#music). It is only discoverable while the pairing
+window is open.
 
-```sh
-systemctl enable --now bluetooth.service
-```
-
-Then use `bluetoothctl` as usual. Set the scan transport to `bredr` for
+To look for devices, use `bluetoothctl` as usual. Set the scan transport to `bredr` for
 Classic or `le` for Low Energy:
 
 ```text

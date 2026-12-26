@@ -1,13 +1,13 @@
 # libretouch User Documentation
 
-libretouch is an alternative firmware for Bose SoundTouch hardware. It is a
-board-support system: the hardware works — audio, Wi-Fi, Bluetooth, display,
-buttons, the IR receiver — but **there is no player application** on top of it.
-What you get is a "blank" Linux system on the device, reachable over the network
-and over a serial console.
+libretouch is an alternative firmware for Bose SoundTouch hardware. On the
+supported device it is a working audio player: Bluetooth, internet radio, music
+from media servers and the Aux input, controlled by the keys, the IR remote, a
+browser app or Home Assistant. Underneath is a Linux system that is reachable
+over the network and over a serial console.
 
-These pages cover building an image, getting it onto a device, getting back off
-it again, and recovering a device that no longer boots.
+These pages cover building an image, getting it onto a device, using it, getting
+back off it again, and recovering a device that no longer boots.
 
 ## Does this work on my device?
 
@@ -17,7 +17,7 @@ product to product is how completely the board around that module is described.
 
 | Device | Support |
 |---|---|
-| **SoundTouch 20 Series III** (`spotty_sm2`) | **Full.** Audio, Wi-Fi, Bluetooth, display, keypad, IR, USB and NAND all work, and it can be installed to internal flash. |
+| **SoundTouch 20 Series III** (`spotty_sm2`) | **Full.** It plays music; audio, Wi-Fi, Bluetooth, display, keypad, IR, USB and NAND all work, and it can be installed to internal flash. |
 | **Every other SoundTouch device** | **Limited.** Boots to a shell on the generic module device tree, which describes the SoC, memory, NAND, USB and the serial console. The front panel and audio routing need a board description of their own. |
 
 This table will grow. The SoundTouch adapter (`lisa_scm`) is the board currently
@@ -92,6 +92,7 @@ flash](install-flash.md) is the permanent step once a device is proven.
 
 ## Using the device
 
+- [Using the speaker](using.md) — the browser app, Wi-Fi, music, Home Assistant
 - [Driver guide](drivers/README.md)
 - [Flash degradation](flash-degradation.md)
 

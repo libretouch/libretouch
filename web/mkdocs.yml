@@ -113,6 +113,7 @@ nav:
       - The libretouch bootloader: bootloader.md
       - Unbrick a device: unbrick.md
   - Using the device:
+      - Using the speaker: using.md
       - Driver guide: drivers/README.md
       - Audio: drivers/audio.md
       - Infrared input and buttons: drivers/infrared.md

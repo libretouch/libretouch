@@ -1,7 +1,11 @@
 # Driver Guide
 
 This guide describes the kernel interfaces and basic testing for each supported
-device function.
+device function. For everyday use, see [Using the speaker](../using.md).
+
+On the image, services already use most of these devices. Where a test needs a
+device for itself, the page says what to stop first. The services start again
+with the next boot.
 
 - [Audio](audio.md)
 - [Infrared input and buttons](infrared.md)
