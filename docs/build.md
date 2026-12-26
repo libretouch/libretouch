@@ -60,7 +60,7 @@ bootloader loads the one that matches the board it is running on.
 | --- | --- | --- |
 | `libretouch-usb` | `libretouch-image` | Boot from a USB flash drive — see [Create a USB installation](install-usb.md) |
 | `libretouch-net` | `libretouch-image` | USB-RNDIS network boot — see [USB RNDIS network boot](usb-rndis-boot.md) |
-| `libretouch-nand` | `libretouch-image-nand` | Installation to internal flash — see [Install to internal flash](install-flash.md) |
+| `libretouch-nand` | `libretouch-image` | Installation to internal flash — see [Install to internal flash](install-flash.md) |
 
 If `MACHINE` is not set, `setup-environment` selects `libretouch-usb`.
 

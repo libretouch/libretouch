@@ -42,7 +42,7 @@ To select a machine explicitly:
 ```sh
 MACHINE=libretouch-usb bitbake libretouch-image
 MACHINE=libretouch-net bitbake libretouch-image
-MACHINE=libretouch-nand bitbake libretouch-image-nand
+MACHINE=libretouch-nand bitbake libretouch-image
 ```
 
 The generated images are under `build/deploy-ti/images/<machine>/` — the TI BSP

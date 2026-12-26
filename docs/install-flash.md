@@ -35,7 +35,7 @@ If building the image yourself, create it with:
 MACHINE=libretouch-nand bitbake libretouch-image
 ```
 
-The resulting `.stu` is in the build's image deployment directory. A release
+The resulting `.stu` is in `build/deploy-ti/images/libretouch-nand/`. A release
 download may use a shorter filename, but it is the same package format.
 
 The package contains the installer, kernel, and root filesystem. It does not
@@ -209,7 +209,9 @@ make the stock updater accept an image that was not built for that hardware.
 
 Confirm that the device is still running stock firmware, that its IP address
 has not changed, and that the computer can reach it. The update API is supplied
-by the stock system; it is not expected to answer after libretouch has booted.
+by the stock system; it is not expected to answer after libretouch has booted. A
+newer libretouch is therefore installed
+[from USB](#install-or-recover-from-usb).
 
 ### The device never requests the package
 
@@ -232,9 +234,13 @@ firmware normally and retry. Do not remove power while flash is being written.
 
 ## Confirm the installed system
 
-Allow the device to finish rebooting. With a
-[serial console](serial-console.md), confirm that libretouch reaches its login
-prompt and inspect the selected slot:
+Allow the device to finish rebooting. libretouch then starts in standby, with the
+display off; the power key wakes it. It does not take over the Wi-Fi settings of
+the stock firmware. [Using the speaker](using.md) describes how to connect it to
+the network and open the browser app.
+
+To look closer, inspect the selected slot on a
+[serial console](serial-console.md) or over SSH:
 
 ```sh
 cat /proc/cmdline

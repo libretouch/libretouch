@@ -318,7 +318,7 @@ Once the board boots, extend it peripheral by peripheral using the
 as functions start working.
 
 From here the board is part of the ordinary images: `MACHINE=libretouch-nand bitbake
-libretouch-image-nand` builds the NAND update that boots it and every other
+libretouch-image` builds the NAND update that boots it and every other
 product, and `MACHINE=libretouch-usb bitbake libretouch-image` the USB
 development image. See
 [development setups](development-setups.md) for those boot paths.
