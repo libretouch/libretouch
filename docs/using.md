@@ -23,7 +23,7 @@ The speaker is set up and controlled from a web page that it serves itself.
    press the Aux/Bluetooth key to allow the browser. The power key refuses it.
 
 Under *Settings* you find the name of the speaker, bass, the time until standby,
-night mode, Wi-Fi, and the browsers and apps that have access.
+night mode, Wi-Fi, Bluetooth devices, and the browsers and apps that have access.
 
 ## Wi-Fi
 
@@ -51,6 +51,12 @@ a Wi-Fi network from the browser app.
 To keep something as one of the six presets, tap the star under what is playing,
 or next to an item in a list. The *Presets* page plays them, and swaps or clears
 them after *Edit*.
+
+When the speaker goes to standby, it disconnects phones that are connected over
+Bluetooth, because otherwise any sound of the phone, such as a notification,
+would wake it. They stay paired. If you want to wake the speaker by pressing
+play on the phone, turn on *Stay connected in standby* for that phone under
+*Settings*.
 
 ## Home Assistant
 
