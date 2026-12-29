@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-only
 # Install freshly built packages on a running device, without a new image.
 #
 #   DEVICE="ssh root@192.168.1.101" tools/deploy-packages [--dry-run] <package>...

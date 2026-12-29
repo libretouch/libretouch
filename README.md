@@ -77,6 +77,7 @@ libretouch/
 ├── web/              libretouch.net: landing page and MkDocs configuration
 ├── setup-environment Build environment setup script
 ├── STATUS.md         Hardware and feature status snapshot
+├── LICENSE           GNU General Public License, version 2
 └── README.md         Project entrypoint
 ```
 
@@ -97,6 +98,13 @@ git commit -m 'meta-libretouch: update pinned revision'
 
 Do not update all layers casually: the TI and Yocto layer revisions must remain
 compatible with one another.
+
+## License
+
+Unless a file says otherwise in its own header, this repository, including its
+documentation and website, is licensed under the
+[GNU General Public License, version 2](LICENSE) (`GPL-2.0-only`). The layers
+under `sources/` are separate projects with licenses of their own.
 
 ## Further documentation
 
