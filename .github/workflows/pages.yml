@@ -55,8 +55,11 @@ jobs:
 
       - name: Add the landing page
         run: |
-          install -m 0644 web/index.html web/style.css web/logo.js _site/
+          install -m 0644 web/index.html web/impressum.html web/style.css web/logo.js _site/
           install -m 0644 web/CNAME _site/CNAME
+
+      - name: Check that the Impressum is filled in
+        run: "! grep -n '@@' web/impressum.html"
 
       - name: Check that every internal link resolves
         run: python3 web/checklinks.py _site

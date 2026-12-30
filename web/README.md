@@ -6,7 +6,7 @@ parts:
 
 | Path | Source |
 |---|---|
-| `/` | `index.html`, `style.css` and `logo.js` here, copied verbatim — hand-written, no framework, no build step |
+| `/` | `index.html`, `impressum.html`, `style.css` and `logo.js` here, copied verbatim — hand-written, no framework, no build step |
 | `/docs/` | [`docs/`](../docs) rendered by MkDocs with the Material theme, configured by `mkdocs.yml` here |
 
 Both halves share one palette. `style.css` holds it for the landing page, and
@@ -24,7 +24,7 @@ site repository, so a change and its documentation ship in the same commit.
 pip install "mkdocs==1.6.1" "mkdocs-material==9.6.21"
 
 mkdocs build -f web/mkdocs.yml -d "$PWD/_site/docs"
-install -m 0644 web/index.html web/style.css web/logo.js web/CNAME _site/
+install -m 0644 web/index.html web/impressum.html web/style.css web/logo.js web/CNAME _site/
 python3 web/checklinks.py _site
 ```
 
@@ -39,6 +39,10 @@ python3 -m http.server -d _site 8000
 
 For iterating on the documentation alone, `mkdocs serve -f web/mkdocs.yml`
 gives live reload at <http://localhost:8000>, without the landing page.
+
+`impressum.html` is the provider identification German law asks for. It has to
+be reachable from every page: the landing page and the footer of the
+documentation link to it.
 
 `_site/` is generated and git-ignored.
 

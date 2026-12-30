@@ -94,6 +94,7 @@ extra:
 copyright: >-
   libretouch is an independent project and is not affiliated with, endorsed by
   or supported by Bose Corporation.
+  <a href="/impressum.html">Impressum</a>
 
 # Mirrors the ordering of docs/README.md, which is the page a reader lands on.
 nav:

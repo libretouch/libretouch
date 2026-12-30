@@ -186,6 +186,25 @@ footer span:first-child {
   color: var(--accent);
 }
 
+/* A page of plain text, such as the Impressum. */
+.page {
+  max-width: 44rem;
+  padding: 3rem 0;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+.page h2 {
+  margin-top: 2.5rem;
+}
+
+.page address {
+  font-style: normal;
+}
+
 @media (max-width: 700px) {
   main {
     width: min(100% - 2rem, 1100px);
