@@ -2,12 +2,13 @@
 
 <https://libretouch.net> is built from this repository by
 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) and has two
-parts:
+parts, and a demo:
 
 | Path | Source |
 |---|---|
-| `/` | `index.html`, `impressum.html`, `style.css` and `logo.js` here, copied verbatim — hand-written, no framework, no build step |
+| `/` | `index.html`, `impressum.html`, `style.css`, `speaker.svg` and `logo.js` here, copied verbatim — hand-written, no framework, no build step |
 | `/docs/` | [`docs/`](../docs) rendered by MkDocs with the Material theme, configured by `mkdocs.yml` here |
+| `/demo/` | the browser app with a simulated speaker, and a picture of it for the landing page, both built by libretouch-ctrl's `web` workflow |
 
 Both halves share one palette. `style.css` holds it for the landing page, and
 `overrides/assets/libretouch.css` remaps Material's colour variables to the same
@@ -24,7 +25,10 @@ site repository, so a change and its documentation ship in the same commit.
 pip install "mkdocs==1.6.1" "mkdocs-material==9.6.21"
 
 mkdocs build -f web/mkdocs.yml -d "$PWD/_site/docs"
-install -m 0644 web/index.html web/impressum.html web/style.css web/logo.js web/CNAME _site/
+install -m 0644 web/index.html web/impressum.html web/style.css web/speaker.svg web/logo.js web/CNAME _site/
+mkdir -p _site/demo
+curl -fL https://github.com/libretouch/libretouch-ctrl/releases/download/web-latest/libretouch-demo.tar.gz \
+  | tar -xz -C _site/demo
 python3 web/checklinks.py _site
 ```
 
@@ -43,6 +47,11 @@ gives live reload at <http://localhost:8000>, without the landing page.
 `impressum.html` is the provider identification German law asks for. It has to
 be reachable from every page: the landing page and the footer of the
 documentation link to it.
+
+The demo comes from `web/src/demo/` in libretouch-ctrl. To see a change before
+it is published there, run `npm run build:demo` and `npm run picture` and copy
+`dist-demo/` to `_site/demo/`. The website takes the latest demo whenever it is
+built, which is at least once a week.
 
 `_site/` is generated and git-ignored.
 

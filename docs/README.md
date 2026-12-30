@@ -37,6 +37,9 @@ from a USB drive needs a socket to plug the drive into. [USB
 ports](hardware.md#usb-ports-not-every-device-has-a-usb-a-socket) says which
 models have one.
 
+[Compared with the stock firmware](comparison.md) shows what you gain and what you
+lose.
+
 ## Security of the shipped images
 
 **The images are development images. They run an SSH server, and root can log in

@@ -1,7 +1,7 @@
 # Build and publish https://libretouch.net.
 #
 # The site is the hand-written landing page in web/ at the root, plus docs/
-# rendered by MkDocs under /docs/.
+# rendered by MkDocs under /docs/, and the demo of the browser app under /demo/.
 #
 # This deliberately does not use GitHub's built-in Jekyll build: that one
 # initialises submodules, and this repository has twelve of them holding some
@@ -17,6 +17,9 @@ on:
       - "docs/**"
       - "web/**"
       - ".github/workflows/pages.yml"
+  # To take over a newer demo.
+  schedule:
+    - cron: "17 4 * * 1"
   # Lets a broken deploy be re-run, or the site be rebuilt after a settings
   # change, without an empty commit.
   workflow_dispatch:
@@ -55,8 +58,16 @@ jobs:
 
       - name: Add the landing page
         run: |
-          install -m 0644 web/index.html web/impressum.html web/style.css web/logo.js _site/
+          install -m 0644 web/index.html web/impressum.html web/style.css web/speaker.svg web/logo.js _site/
           install -m 0644 web/CNAME _site/CNAME
+
+      - name: Add the demo
+        # The browser app with a simulated speaker, and a picture of it. Built
+        # by the web workflow of libretouch-ctrl.
+        run: |
+          mkdir _site/demo
+          curl -fsSL --retry 3 -o demo.tar.gz https://github.com/libretouch/libretouch-ctrl/releases/download/web-latest/libretouch-demo.tar.gz
+          tar -xzf demo.tar.gz -C _site/demo
 
       - name: Check that the Impressum is filled in
         run: "! grep -n '@@' web/impressum.html"

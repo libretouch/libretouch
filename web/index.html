@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="libretouch — an open Linux platform for Bose SoundTouch hardware.">
+  <meta name="description" content="libretouch — open firmware for Bose SoundTouch speakers. Your presets work again, without a cloud.">
   <title>libretouch</title>
   <link rel="stylesheet" href="style.css">
   <script src="logo.js" defer></script>
@@ -17,47 +17,62 @@
  / / / /_/ / /  /  __/ /_/ /_/ / /_/ / /__/ / / /
 /_/_/_.___/_/   \___/\__/\____/\__,_/\___/_/ /_/ 
                                                    </pre>
-      <p class="eyebrow">open firmware for SoundTouch hardware</p>
-      <p class="lede">A community-built (currently a community of one) Linux platform for exploring, repairing, and extending Bose SoundTouch devices.</p>
+      <p class="eyebrow">open firmware for SoundTouch speakers</p>
+      <h1>A second life for your SoundTouch</h1>
+      <p class="lede">The cloud is gone. libretouch runs on the speaker itself, so your presets work again.</p>
       <p class="links">
-        <a class="repo-link primary" href="docs/">Read the documentation</a>
-        <a class="repo-link" href="https://github.com/libretouch/libretouch/">View the source repository <span aria-hidden="true">↗</span></a>
+        <a class="repo-link primary" href="demo/">Try the demo</a>
+        <a class="repo-link" href="docs/build/">Build it for your speaker</a>
       </p>
     </header>
 
-    <section class="grid" aria-label="Project overview">
+    <section class="device" aria-labelledby="device">
+      <img src="speaker.svg" width="600" height="385" alt="">
+      <div>
+        <p class="label">Works on</p>
+        <h2 id="device">SoundTouch 20 Series III</h2>
+        <p>Other models are not ready yet. <a href="docs/hardware/#models-and-support-status">See the list</a>.</p>
+      </div>
+    </section>
+
+    <section class="demo" aria-labelledby="demo">
+      <a class="phone" href="demo/"><img src="demo/playing.png" width="390" height="780" alt="The browser app on a phone: the cover of the song that plays, with its title, buttons, progress and volume"></a>
+      <div>
+        <p class="label">The app</p>
+        <h2 id="demo">Nothing to install on your phone</h2>
+        <p>The speaker brings its own app for music, presets and settings. It opens in any browser on your network.</p>
+        <p>The demo is the real app with a simulated speaker. It makes no sound, and the music is made up.</p>
+        <a class="repo-link" href="demo/">Open the demo</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Features">
       <article>
-        <p class="label">01</p>
-        <h2>What it is</h2>
-        <p>libretouch is an OpenEmbedded/Yocto distribution built on top of the TI SDK for AM335x. The current focus is the SoundTouch 20 Series III, known as <code>spotty_sm2</code>.</p>
+        <h2>Play</h2>
+        <p>Bluetooth, internet radio, music from your media server (DLNA), and Aux in.</p>
       </article>
       <article>
-        <p class="label">02</p>
-        <h2>What works</h2>
-        <p>Audio, Wi-Fi, Bluetooth, Ethernet, USB, serial, buttons, the OLED display, and the IR remote all work on <code>spotty_sm2</code>, as do USB boot, installation to internal flash, and recovery of a device that no longer boots. It plays Bluetooth, internet radio, DLNA and Aux in, and is controlled by its keys, the remote, <a href="docs/using/">a browser app</a> or Home Assistant.</p>
+        <h2>Control</h2>
+        <p>With the keys and presets, the remote, the browser app, or Home Assistant.</p>
       </article>
       <article>
-        <p class="label">03</p>
-        <h2>How it is built</h2>
-        <p>The recommended build uses TI’s Ubuntu 22.04 container image through Distrobox or Podman. A device can run libretouch from a USB drive, over a USB network link, or installed to its internal flash — the stock bootloader is kept in place either way. See the <a href="docs/build/">build guide</a>.</p>
+        <h2>Try first</h2>
+        <p>Start it from a USB drive and leave the speaker as it is, or install it. You can <a href="docs/restore-stock-firmware/">go back</a> later.</p>
       </article>
     </section>
 
-    <section class="status" id="status">
-      <div>
-        <p class="label">Current focus</p>
-        <h2>SoundTouch 20 Series III</h2>
-      </div>
-      <div class="status-mark" aria-label="in progress">●</div>
-      <p>Bringing a transparent, reproducible Linux system to hardware that was never intended to be open.</p>
-
-      <div>
-        <p class="label">Actual focus</p>
-        <h2>Of the (currently) only developer</h2>
-      </div>
-      <div class="status-mark" aria-label="in progress">✓</div>
-      <p>Having fun with hardware, software and AI-supported engineering.</p>
+    <section class="get" aria-labelledby="get">
+      <p class="label">Get it</p>
+      <h2 id="get">Build your own image</h2>
+      <p>There is no download yet: for now you build libretouch yourself, on a Linux computer. It is still experimental, so use it only on a network you trust.</p>
+      <p>AirPlay, Spotify Connect and playing on several speakers do not work with it. <a href="docs/comparison/">Compare it with the stock firmware</a>.</p>
+      <a class="repo-link" href="docs/build/">Open the build guide</a>
     </section>
+
+    <nav class="more" aria-label="More">
+      <a class="repo-link" href="docs/">Documentation</a>
+      <a class="repo-link" href="https://github.com/libretouch/libretouch/">Source code on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
 
     <footer>
       <span>libretouch</span>
