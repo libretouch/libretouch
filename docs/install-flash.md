@@ -3,28 +3,24 @@
 Installing to internal flash replaces the installed kernel and root filesystem
 with libretouch. It keeps the stock bootloader and manufacturing data.
 
-There are two supported routes:
+There are three supported routes:
 
-- **Network installation** is the convenient choice while the stock firmware
-  and its update service are working.
-- **USB installation from U-Boot** does not depend on the installed operating
-  system or its network. Keep this route available for reinstalling an image
-  that does not boot or work as expected.
+- **USB drive and keys** is the simplest one. It needs no computer at the
+  device, works from stock firmware and from libretouch, and also when the installed
+  system does not start.
+- **Network installation** needs no USB drive, while the stock firmware and its
+  update service are working. It keeps the previous system in the other slot.
+- **USB installation from U-Boot** gives the most control, with a serial console.
 
-| | Network | USB |
-|---|---|---|
-| Works from | running stock firmware | anything that has the stock bootloader |
-| Serial console | not needed | **needed** |
+| | USB and keys | Network | USB from U-Boot |
+|---|---|---|---|
+| Works from | anything that has the stock bootloader | running stock firmware | anything that has the stock bootloader |
+| Serial console | not needed | not needed | **needed** |
+| Previous system | replaced | kept as a fallback | depends on the command |
 
-> **Do not use the button combinations with a libretouch package.** Holding keys
-> while applying power is only for a complete stock package on the USB stick, as
-> in [Restore stock firmware](restore-stock-firmware.md). The combinations always
-> replace the bootloader too, and a libretouch package contains none. What the
-> stock bootloader does then has not been tested, and a damaged bootloader is the
-> one thing that keeps a device from starting at all.
-
-> **Hardware status:** Network installation has been completed successfully on
-> `spotty_sm2` (SoundTouch 20 Series III). Images can contain other supported
+> **Hardware status:** Installation over the network and with the keys has been
+> completed successfully on `spotty_sm2` (SoundTouch 20 Series III). The bootloader
+> does not reliably refuse a package for another board. Images can contain other supported
 > board targets, but treat installation on a board not marked as supported in
 > the project status as experimental. Recovery is considerably harder on SCM
 > hardware than on SM2 hardware.
@@ -57,6 +53,25 @@ bootloader environment, or manufacturing-data partitions.
 Before installing, it is worth preparing a FAT32 recovery stick as described
 in [Install or recover from USB](#install-or-recover-from-usb). It remains
 usable even if the newly installed userspace or networking does not start.
+
+## Install with a USB drive and keys
+
+These keys are those of the SoundTouch 20 and 30.
+
+1. Format a USB drive of 32 GB or less as **FAT32**, using its first partition, and
+   copy the package to it under the name **`Update.stu`**, by itself.
+2. Unplug the device, and insert the drive into the USB setup port.
+3. Hold preset `4` and Volume Down, and apply power while holding both. Release them
+   when the display shows a crossed-out hand.
+4. Do not disconnect power. Writing takes a little more than a minute; the device
+   then restarts by itself into libretouch, in standby.
+
+The package contains no bootloader, so the stock one stays as it is. That is also
+why the stock firmware has to be 15.00.20 or newer before. The persistent partition
+of the stock firmware is kept. The settings of an earlier libretouch are lost.
+
+Both slots are affected: the new system is written to Ping, and Pong is
+invalidated. If the installation is interrupted, repeat it.
 
 ## Install over the network
 
@@ -114,12 +129,9 @@ The stock bootloader can install the same `.stu` directly from a USB stick. It
 does not start Linux, so this remains available when libretouch fails during
 boot, has broken networking, or otherwise cannot run an updater itself. This
 route requires a [serial console](serial-console.md) to reach the U-Boot
-prompt; [the button combinations](#install-to-internal-flash) are no substitute.
+prompt.
 
-Without a serial console, [restore the stock firmware](restore-stock-firmware.md)
-with the buttons and a stock package, and then
-[install over the network](#install-over-the-network) again. This is also the way
-to a newer libretouch.
+Without a serial console, use [the keys](#install-with-a-usb-drive-and-keys).
 
 Prepare the stick before relying on it:
 
@@ -226,7 +238,7 @@ Confirm that the device is still running stock firmware, that its IP address
 has not changed, and that the computer can reach it. The update API is supplied
 by the stock system; it is not expected to answer after libretouch has booted. A
 newer libretouch is therefore installed
-[from USB](#install-or-recover-from-usb), or by way of the stock firmware.
+[from USB](#install-with-a-usb-drive-and-keys).
 
 ### The device never requests the package
 
@@ -251,7 +263,7 @@ firmware normally and retry. Do not remove power while flash is being written.
 
 Allow the device to finish rebooting. libretouch then starts in standby, with the
 display off; the power key wakes it. It does not take over the Wi-Fi settings of
-the stock firmware. The [user manual](using.md) describes how to connect it to
+the stock firmware. The [user manual](https://libretouch.net/manual/network/) describes how to connect it to
 the network and open the browser app.
 
 To look closer, inspect the selected slot on a

@@ -1,7 +1,8 @@
 # Build and publish https://libretouch.net.
 #
 # The site is the hand-written landing page in web/ at the root, plus docs/
-# rendered by MkDocs under /docs/, and the demo of the browser app under /demo/.
+# rendered by MkDocs under /docs/, manual/ likewise under /manual/, and the demo
+# of the browser app under /demo/.
 #
 # This deliberately does not use GitHub's built-in Jekyll build: that one
 # initialises submodules, and this repository has twelve of them holding some
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "manual/**"
       - "web/**"
       - ".github/workflows/pages.yml"
   # To take over a newer demo.
@@ -55,6 +57,11 @@ jobs:
         # mkdocs.yml sets strict mode, so a broken cross-reference between
         # doc pages fails the build instead of shipping a 404.
         run: mkdocs build -f web/mkdocs.yml -d "$GITHUB_WORKSPACE/_site/docs"
+
+      - name: Render the user manual
+        run: |
+          mkdocs build -f web/manual.yml -d "$GITHUB_WORKSPACE/_site/manual"
+          install -D -m 0644 web/moved-manual.html _site/docs/using/index.html
 
       - name: Add the landing page
         run: |

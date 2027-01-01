@@ -1,0 +1,43 @@
+# The user manual, rendered into https://libretouch.net/manual/. It is for
+# people who own a speaker, and separate from the technical documentation, whose
+# look it takes from mkdocs.yml.
+#
+#     mkdocs build -f web/manual.yml -d ../_site/manual
+
+INHERIT: mkdocs.yml
+
+site_name: libretouch user manual
+site_description: >-
+  How to install libretouch on a SoundTouch speaker, set it up and play music.
+site_url: https://libretouch.net/manual/
+docs_dir: ../manual
+site_dir: ../_site/manual
+edit_uri: edit/main/manual/
+
+# This list replaces the one in mkdocs.yml. The footer leads from one page to the
+# next, since the first ones are steps.
+theme:
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - content.code.copy
+    - search.highlight
+    - toc.follow
+
+extra:
+  homepage: https://libretouch.net/
+
+nav:
+  - Overview: index.md
+  - Set it up:
+      - Install libretouch: install.md
+      - Connect to your network: network.md
+      - Open the browser app: app.md
+  - Use it:
+      - Play music: music.md
+      - Keys and remote: keys.md
+      - Settings: settings.md
+      - Update libretouch: update.md
+      - If something does not work: help.md

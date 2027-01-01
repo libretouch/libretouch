@@ -133,18 +133,25 @@ Holding any key also stretches `bootdelay` to 3 seconds. An unrecognised
 combination prints `Unmapped keymask = <mask> for variant <variant>, no action`
 and boots normally.
 
-Both update combinations use `uboot`, so the package on the stick has to contain a
-bootloader. Stock packages do. **A libretouch package does not: install it with
-`sweup` or `sweup preserve` from a serial console, or
-[over the network](install-flash.md#install-over-the-network).**
+Both update combinations use `uboot`. Stock packages contain a bootloader, which is
+then rewritten. **A libretouch package contains none, and the bootloader stays as it
+is**, including its environment:
+
+```
+No uboot image present.  NOT updating uboot!
+```
+
+This was tested with `sweup uboot preserve` and with the keys, on a `spotty_sm2`
+with U-Boot 2014.07-05722. In both cases it wrote **Ping** and erased the beginning
+of Pong, so no older system is left to fall back on.
 
 The exact button combinations are model-specific; see
 [Restore stock firmware](restore-stock-firmware.md) for the documented ones.
 Related environment variables are `bootdelaykey`, `bootdelaykey2`, `bootstopkey`
 and `bootstopkey2`, with `bootdelay=1`.
 
-> **Every one of these erases the U-Boot environment**, because they all run
-> `sweup … uboot`. Anything you stored there — the `usbboot` and `usbbootargs`
+> **With a stock package, every one of these erases the U-Boot environment**,
+> because they all run `sweup … uboot`. Anything you stored there — the `usbboot` and `usbbootargs`
 > definitions used for [USB development boot](development-setups.md), and any
 > `bootcmd` you set — is lost and has to be written again.
 

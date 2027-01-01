@@ -1,7 +1,7 @@
 # Driver Guide
 
 This guide describes the kernel interfaces and basic testing for each supported
-device function. For everyday use, see [User manual](../using.md).
+device function. For everyday use, see the [user manual](https://libretouch.net/manual/).
 
 On the image, services already use most of these devices. Where a test needs a
 device for itself, the page says what to stop first. The services start again

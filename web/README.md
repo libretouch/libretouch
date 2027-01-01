@@ -1,13 +1,14 @@
 # web/ — the libretouch website
 
 <https://libretouch.net> is built from this repository by
-[`.github/workflows/pages.yml`](../.github/workflows/pages.yml) and has two
-parts, and a demo:
+[`.github/workflows/pages.yml`](../.github/workflows/pages.yml) and has
+these parts:
 
 | Path | Source |
 |---|---|
 | `/` | `index.html`, `impressum.html`, `style.css`, `speaker.svg` and `logo.js` here, copied verbatim — hand-written, no framework, no build step |
 | `/docs/` | [`docs/`](../docs) rendered by MkDocs with the Material theme, configured by `mkdocs.yml` here |
+| `/manual/` | [`manual/`](../manual), the user manual, rendered in the same way, configured by `manual.yml`. `/docs/using/`, where it was before, leads there (`moved-manual.html`) |
 | `/demo/` | the browser app with a simulated speaker, and a picture of it for the landing page, both built by libretouch-ctrl's `web` workflow |
 
 Both halves share one palette. `style.css` holds it for the landing page, and
@@ -25,6 +26,8 @@ site repository, so a change and its documentation ship in the same commit.
 pip install "mkdocs==1.6.1" "mkdocs-material==9.6.21"
 
 mkdocs build -f web/mkdocs.yml -d "$PWD/_site/docs"
+mkdocs build -f web/manual.yml -d "$PWD/_site/manual"
+install -D -m 0644 web/moved-manual.html _site/docs/using/index.html
 install -m 0644 web/index.html web/impressum.html web/style.css web/speaker.svg web/logo.js web/CNAME _site/
 mkdir -p _site/demo
 curl -fL https://github.com/libretouch/libretouch-ctrl/releases/download/web-latest/libretouch-demo.tar.gz \

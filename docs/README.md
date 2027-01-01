@@ -6,7 +6,10 @@ from media servers and the Aux input, controlled by the keys, the IR remote, a
 browser app or Home Assistant. Underneath is a Linux system that is reachable
 over the network and over a serial console.
 
-These pages cover building an image, getting it onto a device, using it, getting
+**Do you want to use a speaker with libretouch? Read the [user manual](https://libretouch.net/manual/).** It
+starts with the stock firmware and ends with music.
+
+The pages here are the technical documentation. They cover building an image, getting it onto a device, using it, getting
 back off it again, and recovering a device that no longer boots.
 
 ## Does this work on my device?
@@ -95,7 +98,6 @@ flash](install-flash.md) is the permanent step once a device is proven.
 
 ## Using the device
 
-- [User manual](using.md) — from the stock firmware to playing music, and all settings
 - [Bluetooth LE Audio](bluetooth-le-audio.md) — experimental, compared with
   normal Bluetooth
 - [Driver guide](drivers/README.md)

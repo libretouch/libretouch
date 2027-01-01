@@ -15,11 +15,16 @@ import os
 import sys
 from urllib.parse import unquote, urldefrag
 
+SITE = "https://libretouch.net/"
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "data:", "javascript:", "//")
 
 
 def resolve(root: str, page: str, href: str) -> str | None:
     """Return the filesystem path a href should reach, or None if external."""
+    # The documentation and the manual link to each other by full address, so
+    # that the links work on GitHub too.
+    if href.startswith(SITE):
+        href = "/" + href[len(SITE):]
     if href.startswith(SKIP_SCHEMES):
         return None
     target, _ = urldefrag(href)

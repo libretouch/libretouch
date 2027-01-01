@@ -12,6 +12,9 @@ for the current hardware and feature status.
 > in with no password. Read [the security note](docs/README.md#security-of-the-shipped-images)
 > before putting a device on a network you do not control.
 
+**Do you have a speaker and want to use libretouch?** Read the
+[user manual](https://libretouch.net/manual/).
+
 ## Quick start
 
 Install Git and the host tools required by OpenEmbedded. The recommended
