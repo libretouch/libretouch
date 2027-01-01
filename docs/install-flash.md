@@ -251,7 +251,7 @@ firmware normally and retry. Do not remove power while flash is being written.
 
 Allow the device to finish rebooting. libretouch then starts in standby, with the
 display off; the power key wakes it. It does not take over the Wi-Fi settings of
-the stock firmware. [Using the speaker](using.md) describes how to connect it to
+the stock firmware. The [user manual](using.md) describes how to connect it to
 the network and open the browser app.
 
 To look closer, inspect the selected slot on a

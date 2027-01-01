@@ -42,7 +42,7 @@ cannot do it. The ASUS USB-BT600 (Realtek RTL8761CU) is the one that we tested.
 
 1. Plug the stick into the speaker. It replaces the speaker's own radio as long
    as it is plugged in, also for phones without LE Audio.
-2. Pair the phone as described in [Using the speaker](using.md#music).
+2. Pair the phone as described in the [user manual](using.md#music).
 3. In the phone's settings for the speaker, turn on *LE Audio* if it is off.
 
 To go back, unplug the stick.

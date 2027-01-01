@@ -100,6 +100,7 @@ copyright: >-
 # Mirrors the ordering of docs/README.md, which is the page a reader lands on.
 nav:
   - Overview: README.md
+  - User manual: using.md
   - Compared with the stock firmware: comparison.md
   - Installation and recovery:
       - Build an image: build.md
@@ -116,7 +117,6 @@ nav:
       - The libretouch bootloader: bootloader.md
       - Unbrick a device: unbrick.md
   - Using the device:
-      - Using the speaker: using.md
       - Driver guide: drivers/README.md
       - Audio: drivers/audio.md
       - Infrared input and buttons: drivers/infrared.md

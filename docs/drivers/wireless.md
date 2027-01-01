@@ -1,7 +1,7 @@
 # Wireless Networking Driver (SM2)
 
 Networks are joined at the speaker or in the browser app, as described in
-[Using the speaker](../using.md#wi-fi). This page is about what is underneath:
+[User manual](../using.md#wi-fi). This page is about what is underneath:
 `libretouch-wifi.service` runs `wpa_supplicant` for `wlan0`, libretouch-ctrl
 tells it what to join, and `systemd-networkd` gets the address.
 
