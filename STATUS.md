@@ -49,7 +49,7 @@ everything else of
 | --- | --- |
 | Bluetooth playback, pairing at the device | ✅ |
 | Covers from phones over Bluetooth | ✅ |
-| Bluetooth LE Audio | 🚧 Not tested, needs a USB Bluetooth stick |
+| [Bluetooth LE Audio](docs/bluetooth-le-audio.md) | 🚧 Experimental and not recommended, needs a USB Bluetooth stick |
 | Internet radio, with what is playing | ✅ |
 | DLNA: music from media servers, and as a renderer | ✅ |
 | Aux in | ✅ Not thoroughly tested |

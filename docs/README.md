@@ -96,6 +96,8 @@ flash](install-flash.md) is the permanent step once a device is proven.
 ## Using the device
 
 - [Using the speaker](using.md) — the browser app, Wi-Fi, music, Home Assistant
+- [Bluetooth LE Audio](bluetooth-le-audio.md) — experimental, compared with
+  normal Bluetooth
 - [Driver guide](drivers/README.md)
 - [Flash degradation](flash-degradation.md)
 

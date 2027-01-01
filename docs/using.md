@@ -58,6 +58,9 @@ would wake it. They stay paired. If you want to wake the speaker by pressing
 play on the phone, turn on *Stay connected in standby* for that phone under
 *Settings*.
 
+[Bluetooth LE Audio](bluetooth-le-audio.md) works with a USB stick. It is
+experimental and not recommended.
+
 ## Home Assistant
 
 The [libretouch integration](https://github.com/libretouch/libretouch-homeassistant)
