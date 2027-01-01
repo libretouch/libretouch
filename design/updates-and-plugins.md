@@ -1,7 +1,7 @@
 # Updates over the network, persistent data and third-party plugins
 
-**Status: proposal. Nothing here is implemented.** Checked on a SoundTouch 20
-Series III on 2026-12-31.
+**Status: proposal.** Section 2 is implemented and tested, the rest is not.
+Checked on a SoundTouch 20 Series III on 2026-12-31.
 
 Three things are wanted: updates that install themselves, plugins from other
 people, and settings that survive both. They share their foundations, so they
@@ -31,6 +31,8 @@ bootloader.
 | Plugins | separate programs on D-Bus, started from `batahola-plugin@.service`, with a versioned protocol |
 
 ### Three gaps
+
+This is how it was before section 2 was implemented.
 
 1. **There is no automatic way back.** The bootloader starts the slot marked
    `Linxt` and does not change the mark. If the new system never gets as far as
@@ -102,12 +104,15 @@ service checks that first and leaves everything as it is otherwise.
 - no failed service
 - Batahola answers and has found the sound output
 - the control service and the web page answer
-- the network has an address, but only if it had one before the update: a router
+- there is a Wi-Fi interface. Whether it has an address is not checked: a router
   that is off must not undo an update
 
 If that has not been reached after ten minutes, the speaker restarts into the
-old system. A version that failed is remembered and not installed again by
-itself.
+old system, but not while music plays. With section 3, a version that failed
+will be remembered and not installed again by itself.
+
+A restart or a power cut before the system is confirmed, about two and a half
+minutes after its start, also leads back to the old one.
 
 **What remains.** A kernel that does not reach the first service is still
 started again and again. Options, to be tried in this order:
@@ -121,12 +126,13 @@ started again and again. Options, to be tried in this order:
 Changing the bootloader or its environment is not an option: a mistake there
 cannot be repaired from the running system.
 
-The watchdog also has to run from the start of the kernel.
-`omap_wdt.early_enable=1` in the built-in kernel command line lets the driver
-start it instead of switching it off. The time before that, from the bootloader
-to 0.4 s, stays uncovered unless the bootloader leaves the watchdog running.
-Alone this does not lead back to the old system, but the speaker then restarts
-instead of hanging.
+**Watchdog.** `omap_wdt.early_enable=1` in the built-in kernel command line
+starts it with its driver, 0.7 s after the kernel. That is not enough: the
+kernel then feeds the watchdog itself until a program opens it, for as long as
+that takes. `CONFIG_WATCHDOG_OPEN_TIMEOUT=60` limits this. The rescue shell of
+the USB and network boot feeds the watchdog itself, so nobody working there is
+interrupted. The time from the bootloader to the driver stays uncovered unless
+the bootloader leaves the watchdog running.
 
 ## 3. System updates
 
@@ -305,3 +311,25 @@ slot was read from the serial console and from the running system.
 
 Not tested: a kernel that cannot be loaded or that hangs, and a restart by the
 watchdog. All restarts were ordered ones.
+
+## Test of the trial and the watchdog
+
+Same device and day, with the new system in Pong:
+
+| Case | Result |
+|---|---|
+| Restart 45 s after the start, before the confirmation | Ping started |
+| Web server missing, limit shortened to 60 s | restarted by itself after 70 s, Ping started |
+| Nothing wrong | confirmed after 163 s, marks `Linpv` / `Linux` |
+
+The watchdog was tested on a second device with a network boot whose NFS server
+was off, so that the start got stuck before systemd:
+
+| Kernel and initramfs | Result |
+|---|---|
+| Before the change | stuck until the test ended after 170 s |
+| New kernel, old initramfs | reset about 50 s after the driver started, twice in a row |
+| New kernel, new initramfs with the rescue shell feeding the watchdog | no reset in 150 s |
+
+Not tested: a kernel that hangs before the watchdog driver starts or cannot be
+loaded, the full limit of ten minutes, and giving up while music plays.

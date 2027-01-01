@@ -169,9 +169,13 @@ An update installs into the slot that is *not* running and flags it `Linxt`.
 After that slot has booted, the system clears the flag to `Linux` and demotes
 the slot it replaced to `Linpv`, so exactly one slot is ever `Linux`.
 
-The bootloader itself never changes the signature. If the new system does not
-start, the slot stays `Linxt` and is started again at every reset; there is no
-automatic return to the other slot. To get back, stop the autoboot on the
+The bootloader itself never changes the signature. libretouch therefore marks
+its own slot `Linub` right after the start, which makes every reset lead back to
+the other slot, and `Linux` only after it has worked for two minutes. Do not
+restart the speaker in the first three minutes after an update.
+
+A system that does not get that far, such as a kernel that hangs, stays `Linxt`
+and is started again at every reset. To get back, stop the autoboot on the
 [serial console](serial-console.md) and start the other slot with
 `run nand_boot` (Ping) or `run nand_boot2` (Pong). That holds for one start: the
 mark stays until the failed slot is written again.
