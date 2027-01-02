@@ -66,6 +66,7 @@ jobs:
       - name: Add the landing page
         run: |
           install -m 0644 web/index.html web/impressum.html web/style.css web/speaker.svg web/logo.js _site/
+          install -D -m 0644 -t _site/wifi web/wifi/*
           install -m 0644 web/CNAME _site/CNAME
 
       - name: Add the demo

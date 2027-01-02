@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect a libretouch speaker to your Wi-Fi over Bluetooth, from the browser.">
+  <title>Wi-Fi setup – libretouch</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="wifi.js" defer></script>
+</head>
+<body>
+  <main class="page setup">
+    <p class="eyebrow"><a href="../">libretouch</a></p>
+    <h1>Connect the speaker to Wi-Fi</h1>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+
+    <section id="unsupported" hidden>
+      <p>This browser cannot use Bluetooth. Open this page in <strong>Chrome</strong> or <strong>Edge</strong>, on an Android phone or a computer with Bluetooth.</p>
+      <figure>
+        <img src="page.svg" width="198" height="198" alt="QR code of the address https://libretouch.net/wifi">
+        <figcaption>Scan this to open the page on an Android phone.</figcaption>
+      </figure>
+      <p>On an iPhone or iPad no browser can do this. Use <a href="../manual/network/#any-phone">Any phone</a> in the menu of the speaker instead.</p>
+    </section>
+
+    <section id="start" hidden>
+      <ol>
+        <li>On the speaker, press <strong>Aux and volume down</strong> together.</li>
+        <li>Select <em>Bluetooth</em> with <strong>volume down</strong>, and press <strong>Aux</strong>. The display shows the name of the speaker.</li>
+        <li>Tap the button, and choose that name.</li>
+      </ol>
+      <button id="find" class="main">Find the speaker</button>
+    </section>
+
+    <p id="message" role="status" hidden></p>
+
+    <section id="networks" hidden>
+      <ul id="list"></ul>
+      <button id="again">Look again</button>
+    </section>
+
+    <form id="form" hidden>
+      <label id="name">Network name<input id="ssid" maxlength="32" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label id="secret">Password<input id="password" type="password" maxlength="63" autocomplete="off"></label>
+      <label id="reveal" class="check"><input id="visible" type="checkbox"> Show the password</label>
+      <button class="main">Connect</button>
+      <button type="button" id="back">Back</button>
+    </form>
+
+    <section id="done" hidden>
+      <p><a id="app" class="repo-link primary" target="_blank" rel="noopener">Open the browser app</a></p>
+      <p>Your phone or computer has to be on the same network. The browser warns about the certificate the first time; <a href="../manual/app/">the manual says why</a>.</p>
+      <p>To play music from this device, connect to the speaker in its Bluetooth settings. They are paired already.</p>
+    </section>
+
+    <p class="note">The password goes from your browser straight to the speaker, encrypted. This page sends nothing to libretouch.net.</p>
+  </main>
+</body>
+</html>

@@ -59,7 +59,7 @@ everything else of
 | Browser app and REST API | ✅ |
 | Night mode: dimmed display, lower volume | ✅ |
 | Presets | ✅ Assigned and arranged in the browser app |
-| Wi-Fi setup at the device or in the browser app | 🚧 Not tested with a phone |
+| Wi-Fi setup at the device or in the browser app | ✅ Tested with one Android phone; *Android sharing* is not tested |
 | Home Assistant | ✅ [Integration](https://github.com/libretouch/libretouch-homeassistant) |
 | Firmware updates from the device | ❌ Planned |
 

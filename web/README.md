@@ -29,6 +29,7 @@ mkdocs build -f web/mkdocs.yml -d "$PWD/_site/docs"
 mkdocs build -f web/manual.yml -d "$PWD/_site/manual"
 install -D -m 0644 web/moved-manual.html _site/docs/using/index.html
 install -m 0644 web/index.html web/impressum.html web/style.css web/speaker.svg web/logo.js web/CNAME _site/
+install -D -m 0644 -t _site/wifi web/wifi/*
 mkdir -p _site/demo
 curl -fL https://github.com/libretouch/libretouch-ctrl/releases/download/web-latest/libretouch-demo.tar.gz \
   | tar -xz -C _site/demo

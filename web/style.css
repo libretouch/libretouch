@@ -283,6 +283,122 @@ main a.phone:not(.repo-link):focus-visible {
   font-style: normal;
 }
 
+/* The Wi-Fi setup over Bluetooth. */
+.setup {
+  max-width: 34rem;
+}
+
+.setup [hidden] {
+  display: none;
+}
+
+.setup li {
+  margin-bottom: 0.6rem;
+}
+
+.setup button,
+.setup input {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.setup button {
+  cursor: pointer;
+}
+
+.setup button:hover,
+.setup button:focus-visible {
+  border-color: var(--accent);
+}
+
+.setup button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.setup :disabled {
+  opacity: 0.5;
+}
+
+.setup #list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.setup #list li {
+  margin: 0 0 -1px;
+}
+
+.setup #list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+}
+
+.setup #list span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup #list span:last-child,
+.setup .note {
+  color: var(--muted);
+}
+
+.setup figure {
+  margin: 1.5rem 0;
+}
+
+.setup figure img {
+  display: block;
+}
+
+.setup figcaption {
+  color: var(--muted);
+}
+
+.setup form,
+.setup label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.setup form {
+  gap: 1rem;
+}
+
+.setup .check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.setup #message {
+  margin: 1.5rem 0;
+  font-size: 1.1rem;
+}
+
+.setup #message.error {
+  color: #ff8f7a;
+}
+
+.setup #message.success {
+  color: var(--accent);
+}
+
+.setup .note {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 700px) {
   main {
     width: min(100% - 2rem, 1100px);

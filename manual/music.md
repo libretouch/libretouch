@@ -8,6 +8,9 @@
 3. Compare the code on the phone with the one on the display, and confirm it on the
    phone.
 
+A phone that has [set up the Wi-Fi over Bluetooth](network.md#bluetooth) is paired
+already.
+
 Later you connect from the phone, or from the speaker: the last few devices are
 listed under *Sources*.
 
